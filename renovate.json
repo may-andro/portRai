@@ -82,6 +82,12 @@
       "enabled": false
     },
     {
+      "description": "Ships with the Flutter SDK, so it isn't in any Maven repository",
+      "matchManagers": ["gradle"],
+      "matchDepNames": ["dev.flutter.flutter-plugin-loader"],
+      "enabled": false
+    },
+    {
       "description": "The analyzer plugin packages must move together",
       "matchFileNames": ["tool/portrai_analyzer/pubspec.yaml"],
       "matchDepNames": ["analysis_server_plugin", "analyzer", "analyzer_plugin", "analyzer_testing"],
