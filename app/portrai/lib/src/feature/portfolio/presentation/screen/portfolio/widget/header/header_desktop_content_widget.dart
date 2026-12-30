@@ -21,10 +21,7 @@ class _HeaderDesktopContentWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          DSLottieIllustrationWidget(
-            illustration: DSLottieIllustration.logo,
-            width: getHeight(context),
-          ),
+          HeaderLogoWidget(width: getHeight(context)),
           const DSHorizontalSpacerWidget(2),
           Expanded(
             child: Align(

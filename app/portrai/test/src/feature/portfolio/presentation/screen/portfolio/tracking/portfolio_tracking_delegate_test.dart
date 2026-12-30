@@ -127,6 +127,21 @@ void main() {
       expect(tracking.parameters['value'], 'services');
     });
 
+    test('should send a logo unlock click with the logo when the secret taps '
+        'are tracked', () {
+      delegate.trackLogoUnlock('header_logo');
+
+      final tracking =
+          verify(
+                () => trackingReporter.sendTrackingEvent(captureAny()),
+              ).captured.single
+              as Tracking;
+
+      expect(tracking.name, 'logo_unlock');
+      expect(tracking.parameters['action'], 'click');
+      expect(tracking.parameters['label'], 'header_logo');
+    });
+
     test('should send a setting click with the button when a settings tap is '
         'tracked', () {
       delegate.trackSettingClick('setting_button');

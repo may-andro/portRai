@@ -39,6 +39,7 @@ class PortfolioBloc extends Bloc<PortfolioEvent, PortfolioState>
     on<AssistantLaunchClickEvent>(_mapAssistantLaunchClickEventToState);
     on<SeeAllClickEvent>(_mapSeeAllClickEventToState);
     on<SettingClickEvent>(_mapSettingClickEventToState);
+    on<LogoUnlockClickEvent>(_mapLogoUnlockClickEventToState);
   }
 
   final GetPortfolioUseCase _getPortfolioUseCase;
@@ -153,6 +154,11 @@ class PortfolioBloc extends Bloc<PortfolioEvent, PortfolioState>
     SettingClickEvent event,
     Emitter<PortfolioState> emit,
   ) => _trackingDelegate.trackSettingClick(event.label);
+
+  void _mapLogoUnlockClickEventToState(
+    LogoUnlockClickEvent event,
+    Emitter<PortfolioState> emit,
+  ) => _trackingDelegate.trackLogoUnlock(event.label);
 
   Future<void> _refreshAssistantAvailability(
     Emitter<PortfolioState> emit,
