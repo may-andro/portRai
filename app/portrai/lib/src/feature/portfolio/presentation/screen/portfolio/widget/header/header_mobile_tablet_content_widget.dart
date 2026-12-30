@@ -11,7 +11,7 @@ class _HeaderMobileTabletContentWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         const _DrawerMenuWidget(),
-        SecretLogoWidget(width: getHeight(context)),
+        HeaderLogoWidget(width: getHeight(context)),
         const SettingButtonWidget(),
       ],
     );

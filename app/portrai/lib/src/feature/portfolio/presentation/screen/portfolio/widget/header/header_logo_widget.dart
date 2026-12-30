@@ -8,8 +8,8 @@ import 'package:portrai/src/route/route.dart';
 
 /// The header logo. Tapping it [requiredTapCount] times opens the job
 /// openings, which ask for sign-in first when nobody is signed in.
-class SecretLogoWidget extends StatefulWidget {
-  const SecretLogoWidget({required this.width, super.key});
+class HeaderLogoWidget extends StatefulWidget {
+  const HeaderLogoWidget({required this.width, super.key});
 
   static const int requiredTapCount = 7;
 
@@ -19,18 +19,18 @@ class SecretLogoWidget extends StatefulWidget {
   final double width;
 
   @override
-  State<SecretLogoWidget> createState() => _SecretLogoWidgetState();
+  State<HeaderLogoWidget> createState() => _HeaderLogoWidgetState();
 }
 
-class _SecretLogoWidgetState extends State<SecretLogoWidget> {
+class _HeaderLogoWidgetState extends State<HeaderLogoWidget> {
   int _tapCount = 0;
   Timer? _resetTimer;
 
   void _onTap() {
     _resetTimer?.cancel();
     _tapCount++;
-    if (_tapCount < SecretLogoWidget.requiredTapCount) {
-      _resetTimer = Timer(SecretLogoWidget.tapTimeout, () => _tapCount = 0);
+    if (_tapCount < HeaderLogoWidget.requiredTapCount) {
+      _resetTimer = Timer(HeaderLogoWidget.tapTimeout, () => _tapCount = 0);
       return;
     }
     _tapCount = 0;
