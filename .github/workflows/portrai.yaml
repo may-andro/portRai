@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'app/portrai/**'
+      - 'pubspec.yaml'
       - '.github/workflows/portrai.yaml'
       - '.github/actions/**'
   workflow_call:  # Allow this workflow to be called by other workflows

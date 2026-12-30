@@ -58,6 +58,13 @@ When adding a new layer, copy the simplest existing one (e.g. `cache.yaml`) and 
   release or deploy pipeline needs to call as a quality gate (`portrai.yaml` and `functions.yaml`,
   so their pipelines can depend on them via `uses: ./.github/workflows/<name>.yaml`).
 
+The `portrai` and `storybook` path filters also include the root `pubspec.yaml`, so shared
+version changes are checked against both apps.
+
+Renovate (`renovate.json`) updates the pinned Flutter version through `FLUTTER_VERSION` in `_*.yaml`
+workflows and the `default` of `setup-flutter-module`'s `flutter-version`. Keep pins in those
+forms so they stay updated together.
+
 ## Shared composite actions (`.github/actions/`)
 Don't duplicate steps inline — use the existing composite action:
 

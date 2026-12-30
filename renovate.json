@@ -1,0 +1,91 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
+  "branchPrefix": "chore/renovate-",
+  "semanticCommitScope": "deps",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "dependencyDashboard": true,
+  "automerge": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Shared versions under melos.command.bootstrap",
+      "managerFilePatterns": ["/^pubspec\\.yaml$/"],
+      "matchStrings": ["\\n {8}(?<depName>[a-z0-9_]+): (?<currentValue>\\^[0-9][^\\s]*)"],
+      "datasourceTemplate": "dart",
+      "versioningTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "Flutter SDK version used by CI",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/_[^/]+\\.yaml$/",
+        "/^\\.github/actions/setup-flutter-module/action\\.yaml$/"
+      ],
+      "matchStrings": [
+        "FLUTTER_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "flutter-version:[^\\n]*\\n(?: {4}[^\\n]*\\n)*? {4}default: '(?<currentValue>\\d+\\.\\d+\\.\\d+)'"
+      ],
+      "depNameTemplate": "flutter",
+      "datasourceTemplate": "flutter-version"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Workspace packages depend on each other with `any`",
+      "matchDatasources": ["dart"],
+      "matchCurrentValue": "any",
+      "enabled": false
+    },
+    {
+      "description": "SDK constraints in pubspec files are raised by hand",
+      "matchManagers": ["pub", "custom.regex"],
+      "matchFileNames": ["**/pubspec.yaml"],
+      "matchDepNames": ["dart", "flutter", "sdk"],
+      "enabled": false
+    },
+    {
+      "description": "Versions pinned by the Flutter SDK",
+      "matchDatasources": ["dart"],
+      "matchDepNames": ["collection", "intl", "meta"],
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["dart", "flutter"],
+      "matchDatasources": ["dart-version", "flutter-version"],
+      "groupName": "Flutter and Dart SDK"
+    },
+    {
+      "description": "build 4.1.0 is incompatible with build_runner 2.16.1",
+      "matchDatasources": ["dart"],
+      "matchDepNames": ["build"],
+      "allowedVersions": "<4.1.0"
+    },
+    {
+      "description": "Newer build_runner versions require analyzer 14",
+      "matchDatasources": ["dart"],
+      "matchDepNames": ["build_runner"],
+      "allowedVersions": "<=2.16.1"
+    },
+    {
+      "description": "The workspace stays on analyzer 13",
+      "matchDatasources": ["dart"],
+      "matchFileNames": ["layer/**"],
+      "matchDepNames": ["analyzer"],
+      "allowedVersions": "<14"
+    },
+    {
+      "description": "Newer versions fail analysis until the app moves to openChat",
+      "matchDatasources": ["dart"],
+      "matchDepNames": ["flutter_edge_ai", "flutter_edge_ai_litertlm"],
+      "enabled": false
+    },
+    {
+      "description": "The analyzer plugin packages must move together",
+      "matchFileNames": ["tool/portrai_analyzer/pubspec.yaml"],
+      "matchDepNames": ["analysis_server_plugin", "analyzer", "analyzer_plugin", "analyzer_testing"],
+      "groupName": "analyzer plugin"
+    }
+  ]
+}
