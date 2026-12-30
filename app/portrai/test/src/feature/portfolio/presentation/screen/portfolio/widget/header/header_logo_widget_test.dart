@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:portrai/src/feature/job_opening/job_opening.dart';
 import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/bloc/_bloc.dart';
 import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/header_logo_widget.dart';
+import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/logo_reveal_widget.dart';
 
 import '../../../../../../../../mock/feature/portfolio/presentation/screen/portfolio/bloc/mock_portfolio_bloc.dart';
 import '../../../../../../../../util/test_wrapper_widget.dart';
@@ -18,9 +19,16 @@ void main() {
       routes: [
         GoRoute(
           path: '/',
+          // The logo loops, so its ticker is muted to let pumpAndSettle
+          // finish.
           builder: (_, _) => BlocProvider<PortfolioBloc>.value(
             value: bloc,
-            child: const Scaffold(body: HeaderLogoWidget(width: 80)),
+            child: const Scaffold(
+              body: TickerMode(
+                enabled: false,
+                child: HeaderLogoWidget(width: 80),
+              ),
+            ),
           ),
         ),
         GoRoute(
@@ -33,14 +41,7 @@ void main() {
     addTearDown(router.dispose);
 
     await tester.pumpWidget(
-      // The logo loops, so its ticker is muted to let pumpAndSettle finish.
-      TickerMode(
-        enabled: false,
-        child: TestWidgetWrapper(
-          routerConfig: router,
-          child: const SizedBox.shrink(),
-        ),
-      ),
+      TestWidgetWrapper(routerConfig: router, child: const SizedBox.shrink()),
     );
     await tester.pumpAndSettle();
   }
@@ -62,6 +63,36 @@ void main() {
       expect(find.text(openedText), findsNothing);
 
       await tapLogo(tester, 1);
+      await tester.pumpAndSettle();
+      expect(find.text(openedText), findsOneWidget);
+    });
+
+    testWidgets('should cover the screen before opening when the seventh tap '
+        'arrives', (tester) async {
+      await pumpLogo(tester);
+
+      await tapLogo(tester, 7);
+      expect(find.byType(LogoRevealWidget), findsOneWidget);
+      expect(find.text(openedText), findsNothing);
+
+      await tester.pumpAndSettle();
+      expect(find.text(openedText), findsOneWidget);
+      expect(find.byType(LogoRevealWidget), findsNothing);
+    });
+
+    testWidgets('should open without the reveal when animations are disabled', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await pumpLogo(tester);
+
+      await tapLogo(tester, 7);
+      expect(find.byType(LogoRevealWidget), findsNothing);
+
       await tester.pumpAndSettle();
       expect(find.text(openedText), findsOneWidget);
     });
