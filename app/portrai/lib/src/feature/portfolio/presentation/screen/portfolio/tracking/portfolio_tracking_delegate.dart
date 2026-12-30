@@ -64,6 +64,15 @@ class PortfolioTrackingDelegate extends ScreenTrackingDelegate {
     );
   }
 
+  void trackLogoUnlock(String label) {
+    trackEvent(
+      Tracking(
+        name: 'logo_unlock',
+        action: ClickAction(label: label),
+      ),
+    );
+  }
+
   void trackSettingClick(String label) {
     trackEvent(
       Tracking(

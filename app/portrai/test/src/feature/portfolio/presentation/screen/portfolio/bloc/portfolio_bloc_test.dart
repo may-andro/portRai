@@ -301,7 +301,8 @@ void main() {
             sectionName: 'services',
           ),
         )
-        ..add(const SettingClickEvent('setting_button')),
+        ..add(const SettingClickEvent('setting_button'))
+        ..add(const LogoUnlockClickEvent('header_logo')),
       expect: () => const <PortfolioState>[],
       verify: (_) {
         verify(
@@ -313,6 +314,7 @@ void main() {
         verify(
           () => trackingDelegate.trackSettingClick('setting_button'),
         ).called(1);
+        verify(() => trackingDelegate.trackLogoUnlock('header_logo')).called(1);
       },
     );
 
