@@ -88,6 +88,16 @@ final class SeeAllClickEvent extends PortfolioEvent {
   List<Object> get props => [label, sectionName];
 }
 
+final class LogoUnlockClickEvent extends PortfolioEvent {
+  const LogoUnlockClickEvent(this.label);
+
+  /// The tapped element.
+  final String label;
+
+  @override
+  List<Object> get props => [label];
+}
+
 final class SettingClickEvent extends PortfolioEvent {
   const SettingClickEvent(this.label);
 
