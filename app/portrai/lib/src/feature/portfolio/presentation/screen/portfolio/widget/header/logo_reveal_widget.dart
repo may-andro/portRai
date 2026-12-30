@@ -4,8 +4,8 @@ import 'package:portrai/src/widget/circular_reveal_painter.dart';
 
 /// Covers the screen with a circle growing from [origin], then fades out to
 /// show whatever [onCovered] opened underneath. Taps are blocked meanwhile.
-class SecretRevealWidget extends StatefulWidget {
-  const SecretRevealWidget({
+class LogoRevealWidget extends StatefulWidget {
+  const LogoRevealWidget({
     required this.origin,
     required this.color,
     required this.onCovered,
@@ -19,10 +19,10 @@ class SecretRevealWidget extends StatefulWidget {
   final VoidCallback onFinished;
 
   @override
-  State<SecretRevealWidget> createState() => _SecretRevealWidgetState();
+  State<LogoRevealWidget> createState() => _LogoRevealWidgetState();
 }
 
-class _SecretRevealWidgetState extends State<SecretRevealWidget>
+class _LogoRevealWidgetState extends State<LogoRevealWidget>
     with TickerProviderStateMixin {
   late final AnimationController _revealController = AnimationController(
     duration: 500.milliseconds,

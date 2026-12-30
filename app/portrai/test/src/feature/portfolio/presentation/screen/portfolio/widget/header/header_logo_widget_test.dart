@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:portrai/src/feature/job_opening/job_opening.dart';
 import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/bloc/_bloc.dart';
-import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/secret_logo_widget.dart';
-import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/secret_reveal_widget.dart';
+import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/header_logo_widget.dart';
+import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/logo_reveal_widget.dart';
 
 import '../../../../../../../../mock/feature/portfolio/presentation/screen/portfolio/bloc/mock_portfolio_bloc.dart';
 import '../../../../../../../../util/test_wrapper_widget.dart';
@@ -26,7 +26,7 @@ void main() {
             child: const Scaffold(
               body: TickerMode(
                 enabled: false,
-                child: SecretLogoWidget(width: 80),
+                child: HeaderLogoWidget(width: 80),
               ),
             ),
           ),
@@ -48,12 +48,12 @@ void main() {
 
   Future<void> tapLogo(WidgetTester tester, int times) async {
     for (var tapIndex = 0; tapIndex < times; tapIndex++) {
-      await tester.tap(find.byType(SecretLogoWidget));
+      await tester.tap(find.byType(HeaderLogoWidget));
       await tester.pump(const Duration(milliseconds: 100));
     }
   }
 
-  group('SecretLogoWidget', () {
+  group('HeaderLogoWidget', () {
     testWidgets('should open the job openings only when the seventh tap '
         'arrives', (tester) async {
       await pumpLogo(tester);
@@ -72,12 +72,12 @@ void main() {
       await pumpLogo(tester);
 
       await tapLogo(tester, 7);
-      expect(find.byType(SecretRevealWidget), findsOneWidget);
+      expect(find.byType(LogoRevealWidget), findsOneWidget);
       expect(find.text(openedText), findsNothing);
 
       await tester.pumpAndSettle();
       expect(find.text(openedText), findsOneWidget);
-      expect(find.byType(SecretRevealWidget), findsNothing);
+      expect(find.byType(LogoRevealWidget), findsNothing);
     });
 
     testWidgets('should open without the reveal when animations are disabled', (
@@ -91,7 +91,7 @@ void main() {
       await pumpLogo(tester);
 
       await tapLogo(tester, 7);
-      expect(find.byType(SecretRevealWidget), findsNothing);
+      expect(find.byType(LogoRevealWidget), findsNothing);
 
       await tester.pumpAndSettle();
       expect(find.text(openedText), findsOneWidget);
@@ -103,7 +103,7 @@ void main() {
       await pumpLogo(tester);
 
       await tapLogo(tester, 6);
-      await tester.pump(SecretLogoWidget.tapTimeout);
+      await tester.pump(HeaderLogoWidget.tapTimeout);
       await tapLogo(tester, 6);
       await tester.pumpAndSettle();
       expect(find.text(openedText), findsNothing);
