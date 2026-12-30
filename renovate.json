@@ -88,6 +88,13 @@
       "enabled": false
     },
     {
+      "description": "The rules test library requires a matching firebase major",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["tool/firestore/package.json"],
+      "matchDepNames": ["firebase", "@firebase/rules-unit-testing"],
+      "groupName": "Firestore rules testing"
+    },
+    {
       "description": "The analyzer plugin packages must move together",
       "matchFileNames": ["tool/portrai_analyzer/pubspec.yaml"],
       "matchDepNames": ["analysis_server_plugin", "analyzer", "analyzer_plugin", "analyzer_testing"],
