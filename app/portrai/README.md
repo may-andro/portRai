@@ -24,7 +24,8 @@ and is built on the workspace's shared `layer/*` packages (see the
 - **Themes**: 12 festival themes, each with light and dark palettes, one per month
 - **Localization**: English, Spanish and Dutch
 - **Assistants**: an on-device assistant and a Firebase AI assistant, each behind its own flag
-- **Job openings**: a sign-in-protected list of jobs matched to the portfolio
+- **Job openings**: a sign-in-protected list of jobs matched to the portfolio, opened from Settings
+  or by tapping the portfolio header logo seven times
 - **Push notifications**: portfolio updates and job alerts on Android and iOS
 - **Role onboarding**: asks first-time visitors for their role before the portfolio
 - **Force update**: asks for an update when the installed version is below the configured

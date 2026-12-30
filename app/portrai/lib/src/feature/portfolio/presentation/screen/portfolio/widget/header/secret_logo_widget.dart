@@ -4,6 +4,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:portrai/src/feature/job_opening/job_opening.dart';
 import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/bloc/_bloc.dart';
+import 'package:portrai/src/feature/portfolio/presentation/screen/portfolio/widget/header/secret_reveal_widget.dart';
 import 'package:portrai/src/route/route.dart';
 
 /// The header logo. Tapping it [requiredTapCount] times opens the job
@@ -25,8 +26,10 @@ class SecretLogoWidget extends StatefulWidget {
 class _SecretLogoWidgetState extends State<SecretLogoWidget> {
   int _tapCount = 0;
   Timer? _resetTimer;
+  OverlayEntry? _revealEntry;
 
   void _onTap() {
+    if (_revealEntry != null) return;
     _resetTimer?.cancel();
     _tapCount++;
     if (_tapCount < SecretLogoWidget.requiredTapCount) {
@@ -35,12 +38,49 @@ class _SecretLogoWidgetState extends State<SecretLogoWidget> {
     }
     _tapCount = 0;
     context.bloc.add(const LogoUnlockClickEvent('header_logo'));
-    context.pushScreen(JobOpeningModuleRoute.jobOpenings);
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _openJobOpenings();
+      return;
+    }
+    _revealJobOpenings();
+  }
+
+  void _openJobOpenings() =>
+      context.pushScreen(JobOpeningModuleRoute.jobOpenings);
+
+  // The circle lives in the root overlay, so it stays on top while the next
+  // screen opens.
+  void _revealJobOpenings() {
+    final overlay = Overlay.of(context, rootOverlay: true);
+    final logo = context.findRenderObject()! as RenderBox;
+    final origin = logo.localToGlobal(
+      logo.size.center(Offset.zero),
+      ancestor: overlay.context.findRenderObject(),
+    );
+    final color = context.colorPalette.surface.surface.color;
+    final revealEntry = OverlayEntry(
+      builder: (_) => SecretRevealWidget(
+        origin: origin,
+        color: color,
+        onCovered: _openJobOpenings,
+        onFinished: _removeReveal,
+      ),
+    );
+    _revealEntry = revealEntry;
+    overlay.insert(revealEntry);
+  }
+
+  void _removeReveal() {
+    _revealEntry
+      ?..remove()
+      ..dispose();
+    _revealEntry = null;
   }
 
   @override
   void dispose() {
     _resetTimer?.cancel();
+    _removeReveal();
     super.dispose();
   }
 
