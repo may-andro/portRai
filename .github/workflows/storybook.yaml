@@ -10,6 +10,7 @@ on:
       - '**'
     paths:
       - 'app/storybook/**'
+      - 'pubspec.yaml'
       - 'layer/design_system/**'
       - '.github/workflows/storybook.yaml'
       - '.github/workflows/storybook_*.yaml'

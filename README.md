@@ -11,6 +11,7 @@ A modular Flutter portfolio application built with clean architecture principles
 - [Development](#development)
 - [Scripts](#scripts)
 - [Testing](#testing)
+- [Dependency Updates](#dependency-updates)
 - [Contributing](#contributing)
 
 ## Overview
@@ -309,6 +310,20 @@ port-rai/
 ├── analysis_options.yaml    # Lint rules
 └── melos.yaml              # Melos configuration
 ```
+
+## Dependency Updates
+
+[Renovate](https://docs.renovatebot.com/) (the Mend-hosted GitHub App) opens update pull
+requests against `develop` weekly, configured in [`renovate.json`](renovate.json). It covers pub,
+npm, Gradle and GitHub Actions dependencies, the shared versions under
+`melos.command.bootstrap`, and the Flutter version used by CI. Nothing is merged automatically.
+
+- Pubspec lockfiles aren't committed, so builds already resolve the newest version inside each
+  caret range. Renovate opens pub pull requests only for versions outside the range.
+- Pull request checks don't build Android or iOS, so build native and plugin updates before
+  merging.
+- `renovate.json` holds back versions that don't resolve together; update the matching rule when
+  a constraint no longer applies.
 
 ## Contributing
 
