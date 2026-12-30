@@ -89,7 +89,7 @@ If a new workflow needs a step that doesn't map to one of these, prefer adding a
 existing composite action over writing bespoke inline shell steps in multiple workflows.
 
 The Node tools (`tool/firestore`, `tool/functions`) have no composite action: their workflows set
-up Node 22 (plus Java 21 for `tool/firestore`'s rules tests), then run `npm ci` and
+up Node 22 (plus Java 25 for `tool/firestore`'s rules tests), then run `npm ci` and
 `npm run check` in the tool's directory.
 
 ## App-level workflows and release pipelines

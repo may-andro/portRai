@@ -42,7 +42,7 @@ clients can only read.
 ### Prerequisites
 
 - Node.js 22. The `volta` field in `package.json` pins the exact version for Volta users.
-- Java 21 or later, which the Firestore emulator in `firebase-tools` requires.
+- Java 25 or later, which the Firestore emulator in `firebase-tools` requires.
 - For deploying, a Firebase CLI login with access to the project that `.firebaserc` sets as
   `default`.
 
