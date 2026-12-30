@@ -1,8 +1,7 @@
-import 'dart:math';
-
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:portrai/src/feature/splash/presentation/screen/splash/bloc/_bloc.dart';
+import 'package:portrai/src/widget/circular_reveal_painter.dart';
 
 /// Shows the logo at the size and position the native splash draws it, so
 /// the hand over from the native splash doesn't move the logo. Once set up
@@ -81,7 +80,7 @@ class _CircularRevealLogoWidgetState extends State<CircularRevealLogoWidget>
           children: [
             if (state is SetUpCompetedState)
               CustomPaint(
-                painter: _CircularRevealPainter(
+                painter: CircularRevealPainter(
                   color: _appSurfaceColor(state.designSystem),
                   progress: revealProgress,
                 ),
@@ -97,30 +96,5 @@ class _CircularRevealLogoWidgetState extends State<CircularRevealLogoWidget>
         child: DSImage.logo(),
       ),
     );
-  }
-}
-
-class _CircularRevealPainter extends CustomPainter {
-  const _CircularRevealPainter({required this.color, required this.progress});
-
-  final Color color;
-
-  /// 0 draws nothing, 1 covers the whole canvas.
-  final double progress;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final coveringRadius =
-        sqrt(size.width * size.width + size.height * size.height) / 2;
-    canvas.drawCircle(
-      size.center(Offset.zero),
-      coveringRadius * progress,
-      Paint()..color = color,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _CircularRevealPainter oldDelegate) {
-    return oldDelegate.color != color || oldDelegate.progress != progress;
   }
 }
